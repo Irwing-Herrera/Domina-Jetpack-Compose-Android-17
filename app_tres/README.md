@@ -14,14 +14,22 @@ Aplicación Android de ejemplo, desarrollada con **Jetpack Compose** y Material 
 - **Toque corto** en el botón: incrementa el contador en 1.
 - **Pulsación larga** en el botón: reinicia el contador a 0.
 - El número se muestra en tipografía `displayLarge`, centrado sobre el botón.
+- El valor del contador sobrevive a la recreación de la actividad (por ejemplo, al girar la pantalla): se guarda en `onSaveInstanceState` y se restaura en `onRestoreInstanceState`.
 
 ## Contenido de la app
 
 ### `MainActivity.kt`
 Actividad principal. Activa `enableEdgeToEdge()`, aplica el tema `CounterTheme` dentro de un `Scaffold` y muestra la vista `MainView`.
 
+- Guarda el valor del contador en la propiedad `count`, que se pasa a `MainView` junto con el callback `onSetCount`.
+- Guarda y restaura `count` con la clave `PARAM_COUNT` ("param_count") en el `Bundle` de estado.
+- Registra cada callback del ciclo de vida con `Log.i` usando el tag `CounterTAG`: `onCreate`, `onStart`, `onResume`, `onPause`, `onStop`, `onRestart`, `onDestroy`, `onSaveInstanceState` y `onRestoreInstanceState`. Al reanudar también imprime el valor actual de `count`.
+
+Para observar el ciclo de vida, filtra el Logcat de Android Studio por `CounterTAG`.
+
 ### `MainScreen.kt` — Vista principal (`MainView`)
-- Mantiene el estado del contador con `remember { mutableIntStateOf(0) }`.
+- Recibe el contador por parámetro (`count`) y notifica cada cambio mediante `onSetCount`; el estado vive en la actividad, no en la vista.
+- La copia local `countValue` (`remember { mutableIntStateOf(count) }`) se actualiza al pulsar el botón.
 - Usa `ConstraintLayout` para colocar el texto del contador encima del botón y centrar ambos en pantalla.
 - Incluye una `@Preview` para ver la pantalla en Android Studio.
 

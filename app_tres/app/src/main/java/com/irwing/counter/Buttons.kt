@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.irwing.counter.ui.theme.BtnSize
 import com.irwing.counter.ui.theme.CommonPaddingMin
 import com.irwing.counter.ui.theme.CommonPaddingNano
@@ -40,20 +39,19 @@ import com.irwing.counter.ui.theme.Typography
 fun ButtonsPreview() {
     CounterTheme {
         ButtonStyle(
-            Modifier.padding(),
+            modifier = Modifier.padding(),
             onClick = {},
-            onLongClick = {}
+            onLongClick = {},
         )
     }
 }
 
 @Composable
 fun ButtonStyle(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
-    onLongClick: () -> Unit
+    onLongClick: () -> Unit,
 ) {
-
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
 
@@ -65,7 +63,7 @@ fun ButtonStyle(
         shape = CircleShape,
         border = BorderStroke(
             CommonPaddingNano,
-            strokeColor
+            strokeColor,
         ),
         modifier = modifier
             .size(BtnSize)
@@ -74,24 +72,26 @@ fun ButtonStyle(
                 interactionSource = interactionSource,
                 indication = ripple(),
                 onClick = onClick,
-                onLongClick = onLongClick
-            )
+                onLongClick = onLongClick,
+            ),
     ) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
                 .fillMaxSize()
-                .background(brush = Brush.radialGradient(
-                    colors = listOf(startColor, endColor),
-                    center = Offset.Unspecified,
-                    radius = Float.POSITIVE_INFINITY
-                ))
-                .padding(CommonPaddingMin)
+                .background(
+                    brush = Brush.radialGradient(
+                        colors = listOf(startColor, endColor),
+                        center = Offset.Unspecified,
+                        radius = Float.POSITIVE_INFINITY,
+                    ),
+                )
+                .padding(CommonPaddingMin),
         ) {
             Text(
                 text = stringResource(R.string.button_sum),
                 color = Color.White,
-                style = Typography.headlineLarge
+                style = Typography.headlineLarge,
             )
         }
     }
